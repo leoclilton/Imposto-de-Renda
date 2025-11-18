@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Impostos: CLT vs PJ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background"></div>
+
+    <div class="main-container">
+      <header>
+        <h1>Simulador Tributário</h1>
+        <p>Compare regimes e entenda seus descontos</p>
+      </header>
+
+      <div class="mode-selector">
+        <button id="btn-mode-clt" class="mode-btn active">CLT</button>
+        <button id="btn-mode-pj" class="mode-btn">PJ</button>
+      </div>
+
+      <div id="form-clt" class="form-section">
+        <div class="input-group">
+          <label>Salário Bruto (R$)</label>
+          <input type="number" id="clt-salario" placeholder="Ex: 4000.00" />
+        </div>
+        <div class="input-group">
+          <label>Número de Dependentes</label>
+          <input
+            type="number"
+            id="clt-dependentes"
+            placeholder="Ex: 0"
+            value="0"
+          />
+        </div>
+        <button onclick="calcularCLT()" class="action-btn">Calcular CLT</button>
+      </div>
+
+      <div id="form-pj" class="form-section" style="display: none">
+        <div class="input-group">
+          <label>Faturamento Mensal (R$)</label>
+          <input type="number" id="pj-faturamento" placeholder="Ex: 10000.00" />
+        </div>
+        <div class="input-group">
+          <label>Regime Tributário</label>
+          <select id="pj-regime">
+            <option value="simples">Simples Nacional (Anexo III)</option>
+            <option value="presumido">Lucro Presumido</option>
+          </select>
+        </div>
+        <button onclick="calcularPJ()" class="action-btn">Calcular PJ</button>
+      </div>
+
+      <div id="relatorio" class="result-card hidden">
+        <h3>Relatório Detalhado</h3>
+        <div id="resultado-conteudo"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
